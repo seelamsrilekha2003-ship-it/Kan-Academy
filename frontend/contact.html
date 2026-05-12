@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>KAN Academy Application Form</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body{
+    background:#fffaf7;
+    font-family:'Segoe UI',sans-serif;
+}
+.form-wrapper{
+    max-width:1000px;
+    margin:40px auto;
+}
+.form-card{
+    background:#ffffff;
+    border-radius:18px;
+    padding:40px;
+    box-shadow:0 18px 45px rgba(0,0,0,.12);
+    border-top:6px solid #ff6b3d;
+    position:relative;
+}
+.form-title{
+    text-align:center;
+    margin-bottom:30px;
+}
+.form-title h2{
+    font-weight:800;
+    color:#ff6b3d;
+}
+.section-title{
+    background:#fff1ec;
+    padding:10px 15px;
+    font-weight:700;
+    border-left:5px solid #ff6b3d;
+    border-radius:6px;
+    margin:30px 0 15px;
+}
+.line-input{
+    border:none;
+    border-bottom:2px solid #ccc;
+    border-radius:0;
+}
+.line-input:focus{
+    box-shadow:none;
+    border-color:#ff6b3d;
+}
+.checkbox-group label{
+    margin-right:18px;
+    font-weight:500;
+}
+.photo-upload{
+    position:absolute;
+    top:30px;
+    right:30px;
+    text-align:center;
+}
+.photo-preview{
+    width:130px;
+    height:160px;
+    border:2px dashed #ff6b3d;
+    border-radius:10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:13px;
+    color:#777;
+    cursor:pointer;
+    overflow:hidden;
+}
+.photo-preview img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+
+/* =========================
+   Mobile View Only
+   ========================= */
+@media (max-width: 768px) {
+    .photo-upload {
+        position: static;      /* Remove absolute for mobile */
+        margin: 20px auto;     /* Center align */
+        text-align: center;
+    }
+
+    .photo-preview {
+        width: 110px;
+        height: 140px;
+        font-size: 12px;
+    }
+}
+.submit-btn{
+    background:#ff6b3d;
+    border:none;
+    color:#fff;
+    font-weight:600;
+    padding:14px 50px;
+    border-radius:30px;
+    font-size:18px;
+}
+.submit-btn:hover{
+    background:#e85a2f;
+}
+.note-box{
+    background:#fff4ee;
+    border-radius:12px;
+    padding:18px;
+}
+.FF{
+    font-family: 'Lobster Two', cursive;
+    font-weight: 700;
+}
+</style>
+ <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="./img/KANlogo.png">
+    <link rel="icon" sizes="32x32" href="./img/KANlogo.png">
+    <link rel="icon" sizes="64x64" href="./img/KANlogo.png">
+    <link rel="icon" sizes="128x128" href="./img/KANlogo.png">
+</head>
+
+<body>
+
+<div class="form-wrapper">
+<div class="form-card">
+
+<form id="applicationForm">
+
+
+<div class="form-title">
+    <h2 class="FF">KAN Academy</h2>
+    <small>(Unit of Venper Academy)</small>
+    <h5 class="mt-2 fw-bold">APPLICATION FORM</h5>
+</div>
+<!-- PHOTO UPLOAD -->
+<div class="photo-upload">
+    <label for="photoInput">
+        <div class="photo-preview" id="photoPreview">PHOTO</div>
+    </label>
+    <input type="file" id="photoInput" accept="image/*" hidden>
+</div>
+
+
+<div class="section-title">PERSONAL DETAILS</div>
+
+<div class="checkbox-group mb-3">
+    <strong>Title:</strong>
+    <label><input type="radio" name="title" value="Mr"> Mr</label>
+    <label><input type="radio" name="title" value="Mrs"> Mrs</label>
+    <label><input type="radio" name="title" value="Miss"> Miss</label>
+</div>
+
+<div class="row mb-3">
+    <div class="col-md-6">
+        First Name
+        <input type="text" id="firstName" class="form-control line-input">
+    </div>
+    <div class="col-md-6">
+        Middle Name
+        <input type="text" id="middleName" class="form-control line-input">
+    </div>
+</div>
+
+<div class="checkbox-group mb-3">
+    <strong>Gender:</strong>
+    <label><input type="radio" name="gender" value="Male"> Male</label>
+    <label><input type="radio" name="gender" value="Female"> Female</label>
+    <label><input type="radio" name="gender" value="Prefer Not To Say"> Prefer Not To Say</label>
+</div>
+
+Date of Birth
+<input type="text" id="dob" class="form-control line-input mb-3">
+
+<div class="section-title">YOUR QUALIFICATIONS</div>
+
+<p>
+10th Grade
+<input type="text" id="grade10" class="form-control line-input d-inline-block w-50">
+</p>
+
+<p>
+12th Grade
+<input type="text" id="grade12" class="form-control line-input d-inline-block w-50">
+</p>
+
+<div class="section-title">ADDRESS FOR COMMUNICATION</div>
+
+<div class="checkbox-group mb-2">
+    <label><input type="radio" name="addressType" value="Present"> Present</label>
+    <label><input type="radio" name="addressType" value="Permanent"> Permanent</label>
+</div>
+
+Address
+<textarea id="address" class="form-control line-input mb-3"></textarea>
+
+<div class="row mb-3">
+    <div class="col-md-6">
+        Postal Code
+        <input type="text" id="pincode" class="form-control line-input">
+    </div>
+    <div class="col-md-6">
+        Cell No
+        <input type="text" id="phone" class="form-control line-input">
+    </div>
+</div>
+
+Email
+<input type="email" id="email" class="form-control line-input mb-3">
+
+<div class="section-title">COURSE DETAILS</div>
+
+<div class="checkbox-group mb-2">
+    <label><input type="checkbox" class="course" value="DCA"> DCA</label>
+    <label><input type="checkbox" class="course" value="HDCA"> HDCA</label>
+    <label><input type="checkbox" class="course" value="DCHT"> DCHT</label>
+    <label><input type="checkbox" class="course" value="Web Designing"> Web Designing</label>
+</div>
+
+<div class="text-center mt-4">
+    <button type="submit" class="submit-btn">Submit Application</button>
+</div>
+
+</form>
+
+</div>
+</div>
+
+<script>
+/* 🔗 REPLACE WITH YOUR REAL WEB APP URL */
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwQnYVk4lBAY-soaw0zZRmn5ey4mIJmHf9cWPtOFXCSXICi0JdP3QSzzq9MzaAdufQ/exec";
+
+let photoBase64 = "";
+let photoType = "";
+
+/* PHOTO PREVIEW */
+document.getElementById('photoInput').addEventListener('change', function(e){
+    const file = e.target.files[0];
+    if (!file) return;
+
+    photoType = file.type;
+
+    const reader = new FileReader();
+    reader.onload = function(){
+        photoBase64 = reader.result.split(',')[1];
+        document.getElementById('photoPreview').innerHTML =
+            '<img src="' + reader.result + '">';
+    };
+    reader.readAsDataURL(file);
+});
+
+/* FORM SUBMIT */
+document.getElementById('applicationForm').addEventListener('submit', async function(e){
+    e.preventDefault();
+
+    const submitBtn = document.querySelector('.submit-btn');
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Submitting...";
+
+    const courses = Array.from(document.querySelectorAll('.course:checked'))
+        .map(c => c.value).join(', ');
+
+    const payload = {
+        title: document.querySelector('input[name="title"]:checked')?.value || "",
+        firstName: document.getElementById('firstName').value.trim(),
+        middleName: document.getElementById('middleName').value.trim(),
+        gender: document.querySelector('input[name="gender"]:checked')?.value || "",
+        dob: document.getElementById('dob').value.trim(),
+        grade10: document.getElementById('grade10').value.trim(),
+        grade12: document.getElementById('grade12').value.trim(),
+        addressType: document.querySelector('input[name="addressType"]:checked')?.value || "",
+        address: document.getElementById('address').value.trim(),
+        pincode: document.getElementById('pincode').value.trim(),
+        phone: document.getElementById('phone').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        courses: courses,
+        photoBase64: photoBase64,
+        photoType: photoType
+    };
+
+    // BASIC VALIDATION
+    if (!payload.firstName || !payload.phone || !payload.email || !photoBase64) {
+        alert("❌ Please fill all required fields and upload photo.");
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Submit Application";
+        return;
+    }
+
+    try {
+        await fetch(GOOGLE_SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(payload)
+        });
+
+        // ✅ SUCCESS MESSAGE
+        alert("✅ Registration Successful!\n\nYour application has been submitted.");
+
+        // ✅ REDIRECT AFTER 1 SECOND
+        setTimeout(() => {
+            window.location.href = "index.html";
+        }, 1000);
+
+    } catch (error) {
+        console.error(error);
+        alert("❌ Submission failed. Please try again.");
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Submit Application";
+    }
+});
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>KAN Academy </title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="" name="description">
+
+     <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="./img/KANlogo.png">
+    <link rel="icon" sizes="32x32" href="./img/KANlogo.png">
+    <link rel="icon" sizes="64x64" href="./img/KANlogo.png">
+    <link rel="icon" sizes="128x128" href="./img/KANlogo.png">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=Inter:wght@600&family=Lobster+Two:wght@700&display=swap" rel="stylesheet">
+    
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/animate/animate.min.css" rel="stylesheet">
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="css/style.css" rel="stylesheet">
+    <style>
+body {
+    font-family: Arial, sans-serif;
+    background: #ffffff;
+    margin: 0;
+    padding: 10px 0 0;
+}
+
+
+
+/* Title */
+h1 {
+    text-align: center;
+    font-size: 36px;
+    margin-bottom: 50px;
+}
+h1 span {
+    color: #FE5D37;
+}
+
+/* Grid */
+.cards {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 100px;  
+    border: #060606;
+    box-shadow: #060606;
+}
+
+/* Flip Card Container */
+.flip-card {
+    width: 280px;
+    height: 330px;
+    perspective: 1000px;
+}
+
+/* Inner Card */
+.flip-card-inner {
+    width: 100%;
+    height: 100%;
+    transition: transform 0.7s;
+    transform-style: preserve-3d;
+}
+
+/* Hover Flip */
+.flip-card:hover .flip-card-inner {
+    transform: rotateY(180deg);
+}
+/* === ALIGN CARD CONTENT NEATLY === */
+.flip-card-front {
+    display: flex;
+    flex-direction: column;
+    align-items: center;   /* vertical centering */
+    padding: 30px 20px;
+}
+
+/* Fix image spacing */
+
+
+/* Text spacing */
+.subject {
+    margin: 8px 0 6px;
+}
+
+.class-range {
+    margin-bottom: 20px;
+}
+
+/* Button always stays centered */
+.flip-card-front .btn {
+    margin-top: auto;
+}
+
+
+/* Front & Back */
+.flip-card-front,
+.flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 1px solid #eaeaec;
+    border-radius: 6px;
+    backface-visibility: hidden;
+    box-sizing: border-box;
+}
+
+/* Front */
+/* === FIX IMAGE OVERFLOW IN CARDS === */
+.flip-card-front {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+    overflow: hidden; /* IMPORTANT */
+}
+
+/* Force all subject images to stay inside card */
+.flip-card-front img {
+    width: 140px;      /* controls image size */
+    height: 140px;     /* prevents tall images */
+    object-fit: contain;  /* keeps image inside box */
+    margin-bottom: 15px;
+}
+/* Move Physics image slightly down */
+.physics-img {
+    margin-top: 3px; 
+    height: 20px; 
+    margin-bottom: 5px; /* adjust: 8px / 10px / 15px as needed */
+}
+
+
+.subject {
+    color: #FE5D37;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.class-range {
+    font-size: 16px;
+    margin-bottom: 25px;
+}
+.flip-card-front .btn{
+    background: #FE5D37;
+    color: rgb(12, 12, 12);
+}
+.flip-card-back .btn{
+    background: #f3f3f3;
+    color: rgb(12, 12, 12);}
+/* Button */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #FE5D37;
+    color: rgb(12, 12, 12);
+    padding: 12px 22px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Back */
+.flip-card-back {
+    background: #FE5D37;
+    color: #fff;
+    transform: rotateY(180deg);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.flip-card-back h2 {
+    font-size: 26px;
+    margin-bottom: 20px;
+}
+
+/* Accounts Card Center */
+.accounts {
+    margin-top: 60px;
+    display: flex;
+    justify-content: center;
+}
+
+/* ================= FOOTER ================= */
+.footer {
+    background: linear-gradient(135deg, #0f5f64, #1b8a7a);
+    color: #fff;
+    padding: 40px 40px 10px;
+    height:auto;
+}
+.footer-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 40px;
+}
+.footer h3 {
+    margin-bottom: 20px;
+}
+.footer ul {
+    list-style: none;
+    padding: 0;
+}
+.footer ul li {
+    margin-bottom: 10px;
+}
+.footer ul li::before {
+    content: "✔ ";
+    color: #fff;
+}
+.footer p {
+    line-height: 1.6;
+}
+.footer-bottom {
+    text-align: center;
+    margin-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.3);
+    padding-top: 15px;
+    font-size: 14px;
+}
+.whatsapp {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #FE5D37;
+    color: white;
+    padding: 14px 18px;
+    border-radius: 50%;
+    font-size: 22px;
+    text-decoration: none;
+}
+/* WhatsApp Floating Icon */
+.wa-float {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #FE5D37;
+    color: white;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    font-size: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 999;
+}
+
+/* Chat Box */
+.wa-box {
+    position: fixed;
+    bottom: 90px;
+    right: 20px;
+    width: 300px;
+    background: #f3efe6;
+    border-radius: 12px;
+    display: none;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+    z-index: 999;
+}
+
+.wa-header {
+    background: #128C7E;
+    color: white;
+    padding: 12px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    border-radius: 12px 12px 0 0;
+}
+
+.wa-body {
+    padding: 15px;
+}
+
+.wa-message {
+    background: white;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.wa-footer {
+    display: flex;
+    padding: 10px;
+    gap: 8px;
+}
+
+.wa-footer input {
+    flex: 1;
+    padding: 10px;
+    border-radius: 20px;
+    border: none;
+    outline: none;
+}
+
+.wa-footer button {
+    background: #128C7E;
+    color: white;
+    border: none;
+    padding: 0 15px;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+}
+/* ===== Footer uniform links ===== */
+.footer a.footer-link {
+    display: block;
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+.footer a.footer-link:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+
+</style>
+</head>
+
+<body>
+    <div class="container-fluid bg-white p-0">
+        <!-- Spinner Start -->
+        <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+            <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+                <span class="sr-only">Loading...</span>
+            </div>
+        </div>
+        <!-- Spinner End -->
+
+<!-- ===================== NAVBAR START ===================== -->
+<nav class="navbar navbar-expand-lg bg-white navbar-light sticky-top px-4 px-lg-5 py-lg-0">
+
+    <!-- 🔽🔽🔽 ONLY CHANGE IS HERE (LOGO ADDED) 🔽🔽🔽 -->
+    <a href="index.html" class="navbar-brand d-flex align-items-center">
+        <img src="./img/KANlogo.png"
+             alt="KAN Academy Logo"
+             style="height:100px; margin-right:-26px;">
+        <h1 class="m-0 text-primary">
+        KAN Academy
+        </h1>
+    </a>
+    <!-- 🔼🔼🔼 ONLY CHANGE ENDS HERE 🔼🔼🔼 -->
+
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarCollapse">
+        <div class="navbar-nav ms-auto me-4">
+            <a href="index.html" class="nav-item nav-link">Home</a>
+            <a href="about.html" class="nav-item nav-link">About Us</a>
+            <a href="classes.html" class="nav-item nav-link active">Classes</a>
+            <a href="contact.html" class="nav-item nav-link">Contact Us</a>
+        </div>
+    </div>
+</nav>
+<!-- ===================== NAVBAR END ===================== -->
+
+
+        <!-- Page Header End -->
+        <div class="container-fluid py-5 page-header position-relative mb-5">
+            <div class="container py-5">
+                <h1 class="display-2 text-white animated slideInDown mb-4">Classes</h1>
+                <p style="color:rgb(255, 255, 255);"><strong> KAN Academy, we provide expert tuition in Physics, Chemistry, and Mathematics for students from 6th to 12th standard. Our teaching focuses on strong fundamentals, clear concepts, and exam-oriented preparation.</strong></p>
+                
+            </div>
+        </div>
+        <!-- Page Header End -->
+
+<div class="cards">
+
+    <div class="flip-card">
+        <div class="flip-card-inner">
+            <div class="flip-card-front">
+                <img src="img/Maths.jpg">
+                <div class="subject">Maths</div>
+                <div class="class-range">6th - 12th</div>
+                <a href="contact.html" class="btn">Contact Us →</a>
+
+            </div>
+            <div class="flip-card-back">
+                <h2>Maths Classes<br>in Ambattur</h2>
+                <a href="contact.html" class="btn">Contact Us →</a>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="flip-card">
+        <div class="flip-card-inner">
+            <div class="flip-card-front">
+                <img src="img/Chemistry.jpg">
+                <div class="subject">Chemistry</div>
+                <div class="class-range">6th - 12th</div>
+                <a href="contact.html" class="btn">Contact Us →</a>
+
+            </div>
+            <div class="flip-card-back">
+                <h2>Chemistry Classes<br>in Ambattur</h2>
+                <a href="contact.html" class="btn">Contact Us →</a>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="flip-card">
+        <div class="flip-card-inner">
+            <div class="flip-card-front">
+                <img src="img/Physics.jpg" class="physics-img">
+                <div class="subject">Physics</div>
+                <div class="class-range">6th - 12th</div>
+                
+                <a href="contact.html" class="btn">Contact Us →</a>
+
+            </div>
+            <div class="flip-card-back">
+                <h2>Physics Classes<br>in Ambattur</h2>
+                <a href="contact.html" class="btn">Contact Us →</a>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Footer Start -->
+<div class="container-fluid bg-dark text-white-50 footer pt-5 mt-5 wow fadeIn" data-wow-delay="0.1s">
+    <div class="container py-5">
+        <div class="row g-5 align-items-start">
+
+            <!-- Column 1: Get In Touch -->
+            <div class="col-lg-4 col-md-6">
+                <h3 class="text-white mb-4">Get In Touch</h3>
+                <p class="mb-3">
+                    <i class="fa fa-map-marker-alt me-3"></i>
+                    Admissions – Education Services Team,<br>
+                    KAN ACADEMY, 1st Floor, Plot No.1,<br>
+                    Kasturi Nagar, 1st Street,<br>
+                    Korattur Station, Chennai - 600 080.
+                </p>
+                <p class="mb-2">
+                    <i class="fa fa-phone-alt me-3"></i>
+                    +91 9003286581<br>
+                    +91 8778304035
+                </p>
+                <p class="mb-0">
+                    <i class="fa fa-envelope me-3"></i>
+                    dilip15119485@gmail.com
+                </p>
+            </div>
+
+            <!-- Column 2: Quick Links -->
+            <div class="col-lg-4 col-md-6">
+                    <h3 class="text-white mb-4">Quick Links</h3>
+                    <a class="footer-link" href="about.html">✔ About Us</a>
+                    <a class="footer-link" href="contact.html">✔ Contact Us</a>
+                    <a class="footer-link" href="classes.html">✔ Classes</a>
+            </div>
+
+
+            <!-- Column 3: Photo Gallery -->
+            <div class="col-lg-4 col-md-12">
+                <h3 class="text-white mb-4">Photo Gallery</h3>
+                <div class="row g-2 pt-2">
+                    <div class="col-4">
+                        <img class="img-fluid rounded bg-light p-1" src="img/classes-1.jpg" alt="">
+                    </div>
+                    <div class="col-4">
+                        <img class="img-fluid rounded bg-light p-1" src="img/classes-2.jpg" alt="">
+                    </div>
+                    <div class="col-4">
+                        <img class="img-fluid rounded bg-light p-1" src="img/classes-3.jpg" alt="">
+                    </div>
+                    <div class="col-4">
+                        <img class="img-fluid rounded bg-light p-1" src="img/classes-4.jpg" alt="">
+                    </div>
+                    <div class="col-4">
+                        <img class="img-fluid rounded bg-light p-1" src="img/classes-5.jpg" alt="">
+                    </div>
+                    <div class="col-4">
+                        <img class="img-fluid rounded bg-light p-1" src="img/classes-6.jpg" alt="">
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Copyright -->
+    <div class="container">
+        <div class="copyright">
+            <div class="row">
+                <div class="col-12 text-center">
+                    &copy; <a class="border-bottom" href="#">KAN Academy</a>, All Rights Reserved.
+                    &nbsp;|&nbsp;
+                    Designed By <a class="border-bottom" href="https://novahamotech.com/">Novahamotech</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Footer End -->
+
+
+
+            
+
+        <!-- Back to Top -->
+        <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
+    </div>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/wow/wow.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="js/main.js"></script>
+</body>
+
+</html>

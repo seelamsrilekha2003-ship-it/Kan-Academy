@@ -1,0 +1,547 @@
+/********** Template CSS **********/
+:root {
+    --primary: #f73e15;
+    --light: #FFF5F3;
+    --dark: #103741;
+}
+
+.back-to-top {
+    position: fixed;
+    display: none;
+    right: 45px;
+    bottom: 45px;
+    z-index: 99;
+}
+
+
+/*** Spinner ***/
+#spinner {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .5s ease-out, visibility 0s linear .5s;
+    z-index: 99999;
+}
+
+#spinner.show {
+    transition: opacity .5s ease-out, visibility 0s linear 0s;
+    visibility: visible;
+    opacity: 1;
+}
+
+
+/*** Button ***/
+.btn {
+    font-weight: 500;
+    transition: .5s;
+}
+
+.btn.btn-primary {
+    color: #FFFFFF;
+}
+
+.btn-square {
+    width: 38px;
+    height: 38px;
+}
+
+.btn-sm-square {
+    width: 32px;
+    height: 32px;
+}
+
+.btn-lg-square {
+    width: 48px;
+    height: 48px;
+}
+
+.btn-square,
+.btn-sm-square,
+.btn-lg-square {
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: normal;
+    border-radius: 50px;
+}
+
+
+/*** Heading ***/
+h1,
+h2,
+h3,
+h4,
+.h1,
+.h2,
+.h3,
+.h4,
+.display-1,
+.display-2,
+.display-3,
+.display-4,
+.display-5,
+.display-6 {
+    font-family: 'Lobster Two', cursive;
+    font-weight: 700;
+}
+
+h5,
+h6,
+.h5,
+.h6 {
+    font-weight: 600;
+}
+
+.font-secondary {
+    font-family: 'Lobster Two', cursive;
+}
+
+
+/*** Navbar ***/
+.navbar .navbar-nav .nav-link {
+    padding: 30px 15px;
+    color: var(--dark);
+    font-weight: 500;
+    outline: none;
+}
+
+.navbar .navbar-nav .nav-link:hover{
+    color: var(--primary);
+}
+
+
+.navbar.sticky-top {
+    top: -100px;
+    transition: .5s;
+}
+
+.navbar .dropdown-toggle::after {
+    border: none;
+    content: "\f107";
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    vertical-align: middle;
+    margin-left: 5px;
+    transition: .5s;
+}
+
+.navbar .dropdown-toggle[aria-expanded=true]::after {
+    transform: rotate(-180deg);
+}
+
+@media (max-width: 991.98px) {
+    .navbar .navbar-nav .nav-link  {
+        margin-right: 0;
+        padding: 10px 0;
+    }
+
+    .navbar .navbar-nav {
+        margin-top: 15px;
+        border-top: 1px solid #EEEEEE;
+    }
+}
+
+@media (min-width: 992px) {
+    .navbar .nav-item .dropdown-menu {
+        display: block;
+        top: calc(100% - 15px);
+        margin-top: 0;
+        opacity: 0;
+        visibility: hidden;
+        transition: .5s;
+        
+    }
+
+    .navbar .nav-item:hover .dropdown-menu {
+        top: 100%;
+        visibility: visible;
+        transition: .5s;
+        opacity: 1;
+    }
+}
+/* Navbar link base style */
+.navbar-light .navbar-nav .nav-link {
+    color: #0e0e0e;
+    padding: 8px 18px;
+    margin: 0 6px;
+    border-radius: 25px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+/* Hover effect */
+.navbar-light .navbar-nav .nav-link:hover {
+    background-color: #ebf0f0;
+    color: #ffffff;
+}
+
+/* Active (clicked page) */
+.navbar-light .navbar-nav .nav-link.active {
+    background-color: #f73e15;
+    color: #ffffff;
+    box-shadow: #f73e15(0, 194, 194, 0.8);
+}
+
+/* Navbar background */
+.navbar {
+    background-color: #fdfefe !important;
+}
+
+/*** Header ***/
+.header-carousel::before,
+.header-carousel::after,
+.page-header::before,
+.page-header::after {
+    position: absolute;
+    content: "";
+    width: 100%;
+    height: 10px;
+    top: 0;
+    left: 0;
+    background: url(../img/bg-header-top.png) center center repeat-x;
+    z-index: 1;
+}
+
+.header-carousel::after,
+.page-header::after {
+    height: 19px;
+    top: auto;
+    bottom: 0;
+    background: url(../img/bg-header-bottom.png) center center repeat-x;
+}
+
+/* ===============================
+   DESKTOP – REDUCED SCREEN SIZE
+================================ */
+.header-carousel .owl-carousel-item {
+    position: relative;
+    min-height: 420px;   /* 🔽 reduced screen height */
+}
+
+/* ===============================
+   DESKTOP – REDUCED IMAGE SIZE
+================================ */
+.header-carousel .owl-carousel-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;  /* keeps image proportional */
+}
+
+/* ===============================
+   MOBILE – SAFE REDUCED SIZE
+================================ */
+@media (max-width: 680px) {
+    .header-carousel .owl-carousel-item {
+        position: relative;
+        min-height: 240px;   /* 🔽 reduced mobile screen size */
+    }
+
+    .header-carousel .owl-carousel-item img {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .header-carousel .owl-carousel-item p {
+        font-size: 14px !important;
+        font-weight: 400 !important;
+    }
+
+    .header-carousel .owl-carousel-item h1 {
+        font-size: 22px;
+        font-weight: 600;
+    }
+}
+
+/* ===============================
+   NAVIGATION ARROWS
+================================ */
+.header-carousel .owl-nav {
+    position: absolute;
+    top: 50%;
+    right: 8%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+}
+
+.header-carousel .owl-nav .owl-prev,
+.header-carousel .owl-nav .owl-next {
+    margin: 7px 0;
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+    background: transparent;
+    border: 1px solid #FFFFFF;
+    border-radius: 50%;
+    font-size: 20px;
+    transition: .5s;
+}
+
+.carousel-img {
+    width: 100%;
+    height: 20px;        /* 🔽 reduce image height */
+    object-fit: cover;   /* keeps image proportional */
+}
+
+.header-carousel .owl-nav .owl-prev:hover,
+.header-carousel .owl-nav .owl-next:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+/* ===============================
+   PAGE HEADER IMAGE
+================================ */
+.page-header {
+    background: linear-gradient(rgba(0, 0, 0, .2), rgba(0, 0, 0, .2)),
+        url(../img/carousel-1.jpg) center center no-repeat;
+    background-size: cover;
+}
+
+.breadcrumb-item + .breadcrumb-item::before {
+    color: rgba(255, 255, 255, .5);
+}
+
+
+/*** About ***/
+.about-img img {
+    transition: .5s;
+}
+
+.about-img img:hover {
+    background: var(--primary) !important;
+}
+
+
+/*** Classes ***/
+.classes-item {
+    transition: .5s;
+}
+
+.classes-item:hover {
+    margin-top: -10px;
+}
+
+/* Flip Card Styles */
+.flip-card {
+    background-color: transparent;
+    width: 100%;
+    height: 200px;
+    perspective: 1000px;
+}
+
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+
+.flip-card:hover .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.flip-card-front {
+    background: #ffffff;
+}
+
+.flip-card-back {
+    background: #FE5D37;
+    color: #ffffff;
+    transform: rotateY(180deg);
+}
+
+
+/*** Team ***/
+.team-item .team-text {
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    bottom: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    background: #FFFFFF;
+    border: 17px solid var(--light);
+    border-radius: 250px;
+    transition: .5s;
+}
+
+.team-item:hover .team-text {
+    border-color: var(--primary);
+}
+
+/*** Footer ***/
+.footer .btn.btn-social {
+    margin-right: 5px;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+    border: 1px solid rgba(255,255,255,0.5);
+    border-radius: 45px;
+    transition: .3s;
+}
+
+.footer .btn.btn-social:hover {
+    border-color: var(--primary);
+    background: var(--primary);
+}
+
+.footer .btn.btn-link {
+    display: block;
+    margin-bottom: 5px;
+    padding: 0;
+    text-align: left;
+    font-size: 16px;
+    font-weight: normal;
+    text-transform: capitalize;
+    transition: .3s;
+}
+
+.footer .btn.btn-link::before {
+    position: relative;
+    content: "\f105";
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    margin-right: 10px;
+}
+
+.footer .btn.btn-link:hover {
+    color: var(--primary) !important;
+    letter-spacing: 1px;
+    box-shadow: none;
+}
+
+.footer .form-control {
+    border-color: rgba(255,255,255,0.5);
+}
+
+.footer .copyright {
+    padding: 15px 0;          /* 🔽 compact */
+    font-size: 14px;          /* 🔽 slightly smaller */
+    border-top: 1px solid rgba(256, 256, 256, .1);
+}
+
+.footer .copyright a {
+    color: #FFFFFF;
+}
+
+.footer .footer-menu {
+    display: flex;
+    flex-wrap: wrap;
+    row-gap: 5px;             /* keeps menu inside row */
+}
+
+.footer .footer-menu a {
+    margin-right: 12px;
+    padding-right: 12px;
+    border-right: 1px solid rgba(255, 255, 255, .1);
+}
+
+.footer .footer-menu a:last-child {
+    border-right: none;
+    margin-right: 0;
+    padding-right: 0;
+}
+
+.footer .copyright a:hover,
+.footer .footer-menu a:hover {
+    color: var(--primary) !important;
+}
+
+
+.maths1-icon {
+  width: 100px;      /* make smaller */
+  height: 108px;     /* keep aspect ratio */
+}
+
+.physics1-icon {
+  width: 100px;      /* try 50–70px to match your math icon */
+  height: 100px;     /* keep it square for logos */
+  object-fit: contain;  /* prevent distortion */
+  margin-bottom: 10px;  /* space between icon and title */
+}
+
+
+.chemistry1-icon {
+  width: 100px;      /* try 50–70px to match your math icon */
+  height: 100px;     /* keep it square for logos */
+  object-fit: contain;  /* prevent distortion */
+  margin-bottom: 10px;  /* space between icon and title */
+}
+/* ===============================
+   CAROUSEL HEIGHT & IMAGE DESIGN
+   =============================== */
+
+/* Control carousel height */
+.header-carousel .owl-carousel-item {
+    height: 70vh; /* reduce height (was full screen) */
+    min-height: 420px;
+}
+
+/* Image styling */
+.header-carousel .owl-carousel-item img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover; /* prevents image stretch */
+    
+    /* Border design */
+    border-radius: 20px;
+    border: 5px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+}
+
+/* Dark overlay improvement */
+.header-carousel .owl-carousel-item::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+}
+
+/* Mobile view adjustment */
+@media (max-width: 768px) {
+    .header-carousel .owl-carousel-item {
+        height: 55vh;
+        min-height: 320px;
+    }
+}
+/* About Page Header Height Fix */
+.page-header {
+    min-height: 60vh;          /* increase height */
+    display: flex;
+    align-items: center;       /* vertically center text */
+    background-size: cover;
+    background-position: center;
+}
+a.btn {
+  pointer-events: auto !important;
+}
+
+
